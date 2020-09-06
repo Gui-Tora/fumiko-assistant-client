@@ -2,11 +2,14 @@ const express = require("express");
 const app = express();
 const port = 3000
 
+app.set('appName','fumiko')
+app.set('view engine', 'ejs')
+
 
 app.get('/',(req, res)=>{
-    res.send('express')
+    res.render('index.ejs')
 })
 
 
 
-app.listen(port,()=>console.log(`server port:${port}`))
+app.listen(port,()=>console.log( app.get('appName'),'te ve en', port) );
