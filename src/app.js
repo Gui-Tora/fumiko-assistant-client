@@ -11,8 +11,11 @@ app.set('views', path.join(__dirname,'views'));
 app.set('appName','fumiko');
 app.set('view engine', 'ejs');
 
+
 //middleware
-app.use(morgan('dev'))
+app.use(morgan('dev'));
+app.use( express.static(path.join(__dirname, '/public')));
+app.use( express.static(path.join(__dirname, '/public/styles')));
 
 
 app.get('/',(req, res)=>{
