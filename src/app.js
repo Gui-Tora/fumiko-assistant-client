@@ -1,8 +1,10 @@
 const express = require("express");
 const path = require('path');
-const app = express();
 const morgan = require('morgan');
-const SocketIO = require('socket.io');
+const socketIO = require('socket.io');
+
+// intializations
+const app = express();
 
 //setting
 app.set('port', process.env.PORT || 3000 );
@@ -22,15 +24,5 @@ app.get('/',(req, res)=>{
 const server = app.listen( app.get('port'),()=>console.log( app.get('appName'),'te ve en', app.get('port')) );
 
 // WebSockets
-const io = SocketIO(server)
-io.on('connection', (socket)=>{
-    console.log('new conection', socket.id)
-
-    socket.on('client:message', (data)=>{
-        console.log(data)
-        if(data=='hola'){
-            const res = 'hola soy fumiko'
-            io.emit('server:res', res)
-        }
-    })
-})
+const io = socketIO(server);
+require('./sockets')(io);
