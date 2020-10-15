@@ -3,15 +3,11 @@ const input = document.getElementById('message');
 const btnSend = document.getElementById('btnSend');
 
 function init(){
+    getLocation()
     //conecion con el server
     const socket = io()
-    function emit(m){
-        console.log(m)
-        socket.emit('client:message', m)
-    }
-
     socket.on('server:res',(data)=>{
-        messages.insertAdjacentHTML('beforeend',`<li class="list-group-item" id="IaMessge"> ${data}</li>`);
+        console.log(data)
     })
 
     //Funcion inicial
@@ -20,8 +16,7 @@ function init(){
             document.getElementById('TextP').style.display = 'block';
         }else{
             document.getElementById('TextP').style.display = 'none';
-            let Cmessage = message.value
-            emit(Cmessage)
+            HandlerWords(message.value,socket)
             messages.insertAdjacentHTML('beforeend',`<li class="list-group-item" id="UserMessage"> ${message.value}</li>`);
             input.value=''
         }
