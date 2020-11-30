@@ -7,6 +7,8 @@ function init(){
     
     //conecion con el server
     const socket = io()
+    logIn(socket)
+
     socket.on('server:res',(data)=>{
         console.log(`Index: ${data}`)
         layoutClient(data)
