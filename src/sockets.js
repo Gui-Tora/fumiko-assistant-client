@@ -1,6 +1,6 @@
 const HandlerUrl = require('./libs/data');
 
-module.exports = io => {
+const conectionIo = ()=> {
     io.on('connection', (socket)=>{
         console.log('new conection', socket.id)
     
@@ -10,3 +10,4 @@ module.exports = io => {
     })
 
 };
+export default conectionIo 

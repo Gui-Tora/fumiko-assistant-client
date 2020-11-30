@@ -21,8 +21,4 @@ app.get('/',(req, res)=>{
     res.render('index.ejs')
 })
 
-const server = app.listen( app.get('port'),()=>console.log( app.get('appName'),'te ve en', app.get('port')) );
-
-// WebSockets
-const io = socketIO(server);
-require('./sockets')(io);
+export default app;
