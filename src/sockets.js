@@ -1,11 +1,14 @@
 const request = require("request")
 
 function HandlerUrl(data,io){
-    const direction = "http://localhost:2000"
+    const direction = "http://localhost:4000"
     console.log(`${data.messageClient},${data.location}`)
     switch (data.messageClient) {
         case "Noticias":
-            request({url:`${direction}/api/newsno`,json:true,method: 'GET'},(er, res, body)=>{
+            request({url:`${direction}/api/newsno`,json:true,method: 'GET',
+            headers: {
+                'User-Agent': '123'
+            }},(er, res, body)=>{
                 if(er){
                     console.log(data)
                     console.log(er)
