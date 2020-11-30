@@ -4,10 +4,12 @@ const btnSend = document.getElementById('btnSend');
 
 function init(){
     getLocation()
+    
     //conecion con el server
     const socket = io()
     socket.on('server:res',(data)=>{
-        console.log(data)
+        console.log(`Index: ${data}`)
+        layoutClient(data)
     })
 
     //Funcion inicial
@@ -16,7 +18,7 @@ function init(){
             document.getElementById('TextP').style.display = 'block';
         }else{
             document.getElementById('TextP').style.display = 'none';
-            HandlerWords(message.value,socket)
+            conectionSocket(message.value,socket)
             messages.insertAdjacentHTML('beforeend',`<li class="list-group-item" id="UserMessage"> ${message.value}</li>`);
             input.value=''
         }
