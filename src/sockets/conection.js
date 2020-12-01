@@ -11,7 +11,7 @@ const conectionIo = (io)=> {
         })
 
         socket.on('client:Token', (data)=>{
-            console.log(data)
+            HandlerUrl(data,io)
         })
     })    
 };
