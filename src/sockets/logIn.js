@@ -1,6 +1,6 @@
 import superagent from 'superagent'
 
-export const logIn = (socket)=>{
+export const logIn = (data,io)=>{
     if(data=='no'){
         const url = 'http://localhost:300/api/auth/signin'
         superagent
@@ -12,8 +12,7 @@ export const logIn = (socket)=>{
             .end((err,res)=>{
                 if(err) console.err(err)
                 console.log('logiado')
-                console.log(res)
-                socket.emit('server:Token', res.body.token)
+                io.emit('server:Token', res.body.token)
             })
     }else{return}
 } 

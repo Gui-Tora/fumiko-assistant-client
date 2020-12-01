@@ -1,9 +1,11 @@
 function logIn(socket){
-    const TOKEN = sessionStorage.getItem('Token')
+    const TOKEN = sessionStorage.getItem('TOKEN')
     if(TOKEN){
         socket.emit('client:Token', TOKEN)
     }else{
         socket.emit('client:LogIn', 'no')
     }
-    socket.on('server:Token',(data)=>{console.log(data)})
+    socket.on('server:Token',(data)=>{
+        sessionStorage.setItem("TOKEN",data)
+    })
 }
