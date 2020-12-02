@@ -1,5 +1,5 @@
-const messages = document.getElementById('messages');
-const input = document.getElementById('message');
+const boxMessage = document.getElementById('messages');
+const inputMessage = document.getElementById('message');
 const btnSend = document.getElementById('btnSend');
 
 function init(){
@@ -7,25 +7,27 @@ function init(){
     
     //conecion con el server
     const socket = io()
-    conectionSocket(socket)
+    const TOKEN = sessionStorage.getItem('TOKEN')
+    const location = sessionStorage.getItem("location")
 
-    socket.on('server:res',(data)=>{
-        console.log(`Index: ${data}`)
-        layoutClient(data)
+    let conectionSocket = new Conection(socket,TOKEN)
+    conectionSocket.logIn()
+
+    socket.on('server:response',(data)=>{
+        layoutServerClient(data)
     })
 
     //Funcion inicial
     function send(){
-        if(input.value == ''){
+        if(inputMessage.value == ''){
             document.getElementById('TextP').style.display = 'block';
         }else{
             document.getElementById('TextP').style.display = 'none';
-            conectionSocket(message.value,socket)
-            messages.insertAdjacentHTML('beforeend',`<li class="list-group-item" id="UserMessage"> ${message.value}</li>`);
-            input.value=''
+            conectionSocket.sendData(inputMessage.value,location)
+            inputMessage.value=''
         }
     }
-    input.addEventListener('keypress',(e)=> e.key=='Enter' ? send() : 'no' );
+    inputMessage.addEventListener('keypress',(e)=> e.key=='Enter' ? send() : 'no' );
     btnSend.addEventListener('click', ()=>send());    
 }
 document.addEventListener('DOMContentLoaded', init);

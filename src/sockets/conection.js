@@ -1,3 +1,4 @@
+import { token } from 'morgan';
 import HandlerUrl from './data';
 import {logIn} from './logIn'
 
@@ -10,9 +11,10 @@ const conectionIo = (io)=> {
             logIn(data,io)
         })
 
-        socket.on('client:Token', (data)=>{
+        socket.on('client:message', (data)=>{
             HandlerUrl(data,io)
         })
+        
     })    
 };
 export default conectionIo 
