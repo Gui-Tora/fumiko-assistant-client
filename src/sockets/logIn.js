@@ -10,7 +10,7 @@ export const logIn = (data,io)=>{
                 "password":"password"
             })
             .end((err,res)=>{
-                if(err) console.err(err)
+                if(err) console.error(err)
                 console.log('logiado')
                 io.emit('server:Token', res.body.token)
             })

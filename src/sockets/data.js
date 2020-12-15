@@ -5,8 +5,7 @@ function http(url,data,io){
     .get(url)
     .set('x-access-token', data.token)
     .end((err,res)=>{
-        if(err) return console.error(err)
-        console.log(res.body)
+        if(err) return console.error(`error data: ${err}`)
         io.emit('server:response', res.body)
     })
 }
