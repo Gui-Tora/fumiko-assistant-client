@@ -1,4 +1,4 @@
-const boxMessage = document.getElementById('messages');
+const boxMessage = document.getElementById('zoneMessages');
 const inputMessage = document.getElementById('message');
 const btnSend = document.getElementById('btnSend');
 
@@ -17,12 +17,16 @@ function init(){
         layoutServerClient(data)
     })
 
+    socket.on('server:messageDefault',(data)=>{
+        console.log(data)
+        MessageSimple(data)
+    })
+    
     //Funcion inicial
     function send(){
         if(inputMessage.value == ''){
-            document.getElementById('TextP').style.display = 'block';
+            conectionSocket.messageSimple('Plis type a message')
         }else{
-            document.getElementById('TextP').style.display = 'none';
             conectionSocket.sendData(inputMessage.value,location)
             inputMessage.value=''
         }

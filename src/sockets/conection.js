@@ -8,11 +8,11 @@ const conectionIo = (io)=> {
         console.log('new conection', socket.id)
 
         socket.on('client:LogIn', (data)=>{
-            logIn(data,io)
+            logIn(data,socket)
         })
 
         socket.on('client:message', (data)=>{
-            HandlerUrl(data,io)
+            HandlerUrl(data,socket)
         })
         
     })    

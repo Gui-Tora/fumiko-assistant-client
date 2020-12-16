@@ -32,5 +32,8 @@ class Conection{
         console.log(messgeClientServer)
         this.socket.emit('client:message', messgeClientServer)
     }
+    messageSimple(data){
+        MessageSimple(data)
+    }
     
 }
