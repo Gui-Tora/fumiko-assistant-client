@@ -1,14 +1,13 @@
 import superagent from 'superagent'
  
 
-function http(url,data,socket){+
-    console.log(data)
+function http(url,data,socket,keyword){+
     superagent
     .get(url)
     .set('x-access-token', data.TOKEN)
     .end((err,res)=>{
         if(err) return console.error(`error data: ${err}`)
-        socket.emit('server:response', res.body)
+        socket.emit('server:response', {res:res.body,keyword})
     })
 }
 
@@ -17,11 +16,11 @@ function http(url,data,socket){+
     const base = 'http://localhost:300/api'
 
     switch(data.data){
-        case 'Clima':
-            http(`${base}/weather${data.LOCATION}`,data,io)
+        case 'clima':
+            http(`${base}/weather${data.LOCATION}`,data,socket,data.data)
         break;
-        case 'Noticias':
-            http(`${base}/newsf`,data,socket)
+        case 'noticias':
+            http(`${base}/newsf`,data,socket, data.data)
         break;
         default:
             console.log(socket.id)

@@ -1,7 +1,8 @@
 const init = {
     inits:[
         getLocation(),
-        logIn()
+        logIn(),
+        date.start()
     ],
     start:()=>{
         init.chainedInits(init.inits.shift())

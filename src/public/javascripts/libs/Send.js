@@ -5,10 +5,9 @@ const send = {
         console.log(messgeClientServer)
         socket.emit('client:message', messgeClientServer)
     },
-
     Validator:()=>{
         if(inputMessage.value == ''){
-            layout.messageSimple('Plis type a message')
+            alertify.notify('Plis type a message', 'success', 4)
         }else{
             send.Send(inputMessage.value)
             inputMessage.value=''
