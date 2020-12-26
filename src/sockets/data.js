@@ -1,10 +1,11 @@
 import superagent from 'superagent'
  
 
-function http(url,data,socket){
+function http(url,data,socket){+
+    console.log(data)
     superagent
     .get(url)
-    .set('x-access-token', data.token)
+    .set('x-access-token', data.TOKEN)
     .end((err,res)=>{
         if(err) return console.error(`error data: ${err}`)
         socket.emit('server:response', res.body)
@@ -17,7 +18,7 @@ function http(url,data,socket){
 
     switch(data.data){
         case 'Clima':
-            http(`${base}/weather${data.locations}`,data,io)
+            http(`${base}/weather${data.LOCATION}`,data,io)
         break;
         case 'Noticias':
             http(`${base}/newsf`,data,socket)
