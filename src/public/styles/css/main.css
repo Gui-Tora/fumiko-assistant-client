@@ -1,0 +1,62 @@
+.option {
+  width: 100%;
+  margin-top: 15px;
+  height: 100px;
+  background-color: #4d2c91;
+  border-radius: 5px;
+}
+
+#menu {
+  background-color: #ce93d8;
+}
+
+#option_3 {
+  margin-bottom: 30px;
+}
+
+#person {
+  background-color: #7e57c2;
+}
+
+#zoneMessages {
+  height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#specs {
+  width: 100%;
+  background-color: #9c64a6;
+  color: white;
+}
+
+#clientMessage p {
+  color: black;
+}
+
+form button {
+  margin-top: 5px;
+}
+form .btn.btn-primary {
+  background-color: #7e57c2 !important;
+  border-color: #7e57c2 !important;
+}
+
+#user .media {
+  margin-bottom: 18px;
+}
+
+#login {
+  margin-bottom: 30px;
+  border: 1px solid #4d2c91;
+  padding: 6px;
+  border-radius: 5px;
+}
+
+#register {
+  border: 1px solid #4d2c91;
+  padding: 6px;
+  border-radius: 5px;
+}
+
+/*# sourceMappingURL=main.css.map */

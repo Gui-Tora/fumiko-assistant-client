@@ -28,7 +28,7 @@ const layout = {
         </div>`);
     },
     layoutNews: (data) => {
-        document.getElementById('news').insertAdjacentHTML('beforeend',ModelLayout(data));
+        document.getElementById('news').insertAdjacentHTML('beforeend', data.map((i)=>layout.ModelLayout(i)) );
     },
     MessageSimple: (data) => {
         boxMessage.insertAdjacentHTML('beforeend', `<div class="media" id="messageSimple">
