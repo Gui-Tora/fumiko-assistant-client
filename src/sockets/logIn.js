@@ -2,12 +2,12 @@ import superagent from 'superagent'
 
 export const logIn = (data,io)=>{
     if(data=='no'){
-        const url = 'http://localhost:300/api/auth/signin'
+        const url = 'https://fumiko-brain-c.herokuapp.com/api/auth/signin'
         superagent
             .post(url)
             .send({
                 "email":"fumiko@gmail.com",
-                "password":"password"
+                "password":"Fumiko2021@B"
             })
             .end((err,res)=>{
                 if(err) console.error(err)

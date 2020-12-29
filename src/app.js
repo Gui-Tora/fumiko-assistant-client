@@ -8,7 +8,7 @@ const app = express();
 
 
 //setting
-app.set('port', process.env.PORT || 3000 );
+app.set('port', process.env.PORT || 1000 );
 app.set('views', path.join(__dirname,'views'));
 app.set('appName','fumiko');
 app.set('view engine', 'ejs');

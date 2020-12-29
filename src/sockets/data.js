@@ -13,8 +13,8 @@ function http(url,data,socket,keyword){+
 
 
  const HandlerUrl = (data,socket) =>{
-    const base = 'http://localhost:300/api'
-
+    const base = 'https://fumiko-brain-c.herokuapp.com/api'
+    
     switch(data.data){
         case 'clima':
             http(`${base}/weather${data.LOCATION}`,data,socket,data.data)
