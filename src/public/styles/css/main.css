@@ -46,17 +46,54 @@ form .btn.btn-primary {
   margin-bottom: 18px;
 }
 
-#login {
-  margin-bottom: 30px;
-  border: 1px solid #4d2c91;
-  padding: 6px;
-  border-radius: 5px;
+#login p.text-danger.text-left.text-justify {
+  display: none;
+}
+#login h2.title {
+  font-size: 40px;
+  font-weight: 300;
+}
+#login .form-group {
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+#login .form-group input.form-control:focus {
+  border-color: #4d2c91;
+  box-shadow: 0 0 0 0.2rem rgba(77, 44, 145, 0.1);
+}
+#login > div {
+  height: 100vh;
+}
+#login button[type=submit]:focus {
+  box-shadow: 0 0 0 0.2rem rgba(126, 87, 194, 0.5);
+}
+#login div.img {
+  background-color: #ffc4ff;
 }
 
-#register {
-  border: 1px solid #4d2c91;
-  padding: 6px;
-  border-radius: 5px;
+#register p.text-danger.text-left.text-justify {
+  display: none;
+}
+#register h2.title {
+  font-size: 40px;
+  font-weight: 300;
+}
+#register .form-group {
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+#register .form-group input.form-control:focus {
+  border-color: #4d2c91;
+  box-shadow: 0 0 0 0.2rem rgba(77, 44, 145, 0.1);
+}
+#register > div {
+  height: 100vh;
+}
+#register button[type=submit]:focus {
+  box-shadow: 0 0 0 0.2rem rgba(126, 87, 194, 0.5);
+}
+#register div.img {
+  background-color: #ffc4ff;
 }
 
 /*# sourceMappingURL=main.css.map */

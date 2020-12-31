@@ -2,6 +2,10 @@ const boxMessage = document.getElementById('zoneMessages');
 const inputMessage = document.getElementById('message');
 const btnSend = document.getElementById('btnSend');
 
+const emailLogin = document.querySelector('#login #loginEmail')
+const passwordLogin = document.querySelector('#login #loginPassword')
+const submitLogin = document.querySelector('#login button[type="submit"]')
+
 const TOKEN = sessionStorage.getItem('TOKEN')
 const LOCATION = sessionStorage.getItem('location')
 const socket = io()

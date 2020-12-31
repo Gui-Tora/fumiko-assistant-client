@@ -1,0 +1,39 @@
+<script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+<script src="https://kit.fontawesome.com/b3b0682df1.js" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+  integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+  crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+  integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+  crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+  integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+  crossorigin="anonymous"></script>
+
+<% if(view=='login'){%>
+    <script src="socket.io/socket.io.js"></script>
+    <script src="/javascripts/libs/getDocument.js"></script>    
+    <script src="/javascripts/libs/acountUser.js"></script>
+<% } %>
+
+<% if(view=='register'){%>
+  <script src="socket.io/socket.io.js"></script>
+  <script src="/javascripts/libs/getDocument.js"></script>    
+  <script src="/javascripts/libs/acountUser.js"></script>
+<% } %>
+
+<% if(view=='index'){%>
+    <script src="socket.io/socket.io.js"></script>
+    <script src="/javascripts/libs/getDocument.js"></script>
+    <script src="/javascripts/libs/day.js"></script>
+    <script src="/javascripts/libs/layout.js"></script>
+    <script src="/javascripts/libs/location.js"></script>
+    <script src="/javascripts/libs/token.js"></script>
+    <script src="/javascripts/libs/recive.js"></script>
+    <script src="/javascripts/libs/Send.js"></script>
+    <script src="/javascripts/init.js"></script>
+<% } %>
+
+</body>
+
+</html>

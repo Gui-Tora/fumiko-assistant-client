@@ -38,14 +38,65 @@ form{
 }
 
 #login{
-    margin-bottom: 30px;
-    border: 1px solid $secondaryDarkColor;
-    padding: 6px;
-    border-radius: 5px;
+    p.text-danger.text-left.text-justify{display: none;}
+    h2.title{
+        font:{
+            size: 40px;
+            weight : 300;
+        }
+    }
+    .form-group{
+        margin:{
+            top:30px;
+            bottom: 40px;
+        }
+        input.form-control{
+            &:focus{
+                border-color:$secondaryDarkColor;
+                box-shadow: 0 0 0 0.2rem rgba($secondaryDarkColor , 0.1);
+
+            }
+        }
+    }
+    &>div{
+        height: 100vh;
+    }
+    button[type="submit"]{
+        &:focus{box-shadow: 0 0 0 0.2rem rgba($secondaryColor,.5);}
+    }
+    div.img{
+        background-color: $primaryLightColor;
+    }
 }
 
 #register{
-    border: 1px solid $secondaryDarkColor;
-    padding: 6px;
-    border-radius: 5px;
+    p.text-danger.text-left.text-justify{display: none;}
+    h2.title{
+        font:{
+            size: 40px;
+            weight : 300;
+        }
+    }
+    .form-group{
+        margin:{
+            top:30px;
+            bottom: 40px;
+        }
+        input.form-control{
+            &:focus{
+                border-color:$secondaryDarkColor;
+                box-shadow: 0 0 0 0.2rem rgba($secondaryDarkColor , 0.1);
+
+            }
+        }
+    }
+    &>div{
+        height: 100vh;
+    }
+    button[type="submit"]{
+        &:focus{box-shadow: 0 0 0 0.2rem rgba($secondaryColor,.5);}
+    }
+    div.img{
+        background-color: $primaryLightColor;
+    }
 }
