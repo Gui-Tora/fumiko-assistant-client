@@ -22,6 +22,8 @@
   height: 600px;
   overflow-y: auto;
   overflow-x: hidden;
+  padding-right: 10px;
+  padding-left: 10px;
 }
 
 #specs {
@@ -70,6 +72,9 @@ form .btn.btn-primary {
 #login div.img {
   background-color: #ffc4ff;
 }
+#login p.dangerExclamation {
+  color: #cf4a22;
+}
 
 #register p.text-danger.text-left.text-justify {
   display: none;
@@ -94,6 +99,22 @@ form .btn.btn-primary {
 }
 #register div.img {
   background-color: #ffc4ff;
+}
+
+#menu [type=button] {
+  margin: 10px 0px;
+  background-color: #7e57c2;
+  border-color: #7e57c2;
+}
+#menu [type=button]:focus {
+  box-shadow: 0 0 0 0.2rem rgba(176, 133, 245, 0.83);
+}
+
+#chat {
+  padding: 0px;
+}
+#chat > .container-fluid {
+  padding: 0px;
 }
 
 /*# sourceMappingURL=main.css.map */

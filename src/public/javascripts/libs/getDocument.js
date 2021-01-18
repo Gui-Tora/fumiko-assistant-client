@@ -8,6 +8,7 @@ const submitLogin = document.querySelector('#login button[type="submit"]')
 
 const TOKEN = sessionStorage.getItem('TOKEN')
 const LOCATION = sessionStorage.getItem('location')
+
 const socket = io()
 let day
 const cantNews = 3

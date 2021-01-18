@@ -1,6 +1,5 @@
-import { token } from 'morgan';
 import HandlerUrl from './data';
-import {logIn} from './logIn'
+import {logIn, logInUser} from './logIn'
 
 
 const conectionIo = (io)=> {
@@ -13,6 +12,10 @@ const conectionIo = (io)=> {
 
         socket.on('client:message', (data)=>{
             HandlerUrl(data,socket)
+        })
+        
+        socket.on('client:LogInUser', (data)=>{
+            logInUser(data,socket)
         })
         
     })    

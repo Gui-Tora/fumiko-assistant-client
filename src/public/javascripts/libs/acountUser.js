@@ -1,3 +1,6 @@
-function loginUser(){
-    console.log(`email: ${emailLogin.value}; contraseña: ${passwordLogin.value}`)
+function check() {
+    if (sessionStorage.getItem(TOKENU)) {
+        alert()
+    }
 }
+document.addEventListener('load',()=>check())

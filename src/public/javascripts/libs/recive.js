@@ -5,20 +5,22 @@ function ValidatorRecive(data){
             layout.MessageTemperature(data.res.element)
         break;
         case 'noticias':
-            while(cantNews){
-
-                layout.layoutNews(data.res)
-            }
+            layout.layoutNews(data.res)
         break;
         default:
             console.log(keyword)
     }
 }
 
-socket.on('server:response',(data)=>{
+socket.on('server:responseData',(data)=>{
     ValidatorRecive(data)
 })
 
 socket.on('server:messageDefault',(data)=>{
     layout.MessageSimple(data)
+})
+socket.on('server:user',(data)=>{
+    sessionStorage.setItem('userEmail',data.user.email);
+    document.querySelector('#user p').innerHTML = data.user.username
+    layout.MessageIa(`Hola ${data.user.username} ¿como estas?`)
 })
