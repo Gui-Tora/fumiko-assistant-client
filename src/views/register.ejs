@@ -1,9 +1,9 @@
-<%- include('parts/head'); %>
+<%- include('layouts/head'); %>
     <div id="register" class="container-fluid">
         <div class="row">
             <div class="col-lg-3 col-md-4 col-sm-12 d-block p-5">
                 <h2 class="title mb-4">create your Fukimo account</h2>
-                <form action="/register" method="POST">
+                <form action="/signup" method="POST">
                     <div class="form-group">
                         <input type="text" class="form-control" id="registerUser" name="name" placeholder="Enter name">
                     </div>
@@ -28,4 +28,4 @@
         </div>
     </div>
 
-    <%- include('parts/footer',{view:'register'}); %>
+    <%- include('layouts/footer',{view:'register'}); %>

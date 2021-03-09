@@ -1,23 +1,44 @@
 import express from "express";
 import path from 'path';
-import superagent from 'superagent'
+import engine from "ejs-mate"
+import databese from './dataBase'
 import initRout from './router/init.route'
+import session  from'express-session'
+import flash  from'connect-flash'
+import passport from "passport";
+import morgan from "morgan";
 
 // intializations
 const app = express();
-
+databese
+require('./passport/passport')
 
 //setting
 app.set('port', process.env.PORT || 1000 );
-app.set('views', path.join(__dirname,'views'));
 app.set('appName','fumiko');
-app.set('view engine', 'ejs');
-
-//middleware
+app.set('view engine', engine);
+app.set('views', path.join(__dirname, 'views'));
 app.use( express.static(path.join(__dirname, '/public')));
 app.use( express.static(path.join(__dirname, '/public/styles')));
+
+//middleware
+app.use(morgan('dev'))
 app.use(express.urlencoded({ extended: false }));
+app.use(session({
+    secret:'hola',
+    resave:false,
+    saveUninitialized:false
+}))
+app.use(passport.initialize())
+app.use(passport.session())
+app.use(flash())
+
+app.use((req,res,next)=>{
+    app.locals.signupMessage = req.flash('signupMessage');
+    app.locals.signinMessage = req.flash('signinMessage');
+    app.locals.user = req.user;
+    next()
+})
 
 app.use('/',initRout);
-
 export default app;
