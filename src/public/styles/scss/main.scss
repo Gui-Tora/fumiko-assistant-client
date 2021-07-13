@@ -26,7 +26,7 @@ $secondaryTextColor: #ffffff;
     background-color: $secondaryColor;
 }
 #zoneMessages {
-    height: 600px;
+    height: 82vh;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 10px;
@@ -45,14 +45,20 @@ form {
     button {
         margin-top: 5px;
     }
-    .btn.btn-primary {
-        background-color: $secondaryColor !important;
-        border-color: $secondaryColor !important;
-    }
 }
+.btn.btn-primary {
+    background-color: $secondaryColor !important;
+    border-color: $secondaryColor !important;
+    margin: 10px 0px;
+}
+
 #user {
-    .media {
-        margin-bottom: 18px;
+    margin-top: 16px;
+    & svg.logo-user{
+        height: 50px;
+        width: 50px;
+        background: white;
+        border-radius: 100%;
     }
 }
 

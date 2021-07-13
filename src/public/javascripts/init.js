@@ -1,9 +1,8 @@
 const init = {
     inits: [
         getLocation(),
-        Token.validator(),
-        date.start(),
-        Token.tokenUser()
+        Token.Savetoken(),
+        Day.start(),
     ],
     start: () => {
         init.chainedInits(init.inits.shift())

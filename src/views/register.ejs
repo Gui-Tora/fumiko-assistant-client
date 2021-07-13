@@ -3,6 +3,8 @@
         <div class="row">
             <div class="col-lg-3 col-md-4 col-sm-12 d-block p-5">
                 <h2 class="title mb-4">create your Fukimo account</h2>
+                <%- include('layouts/verificationForm'); %>
+
                 <form action="/signup" method="POST">
                     <div class="form-group">
                         <input type="text" class="form-control" id="registerUser" name="name" placeholder="Enter name">

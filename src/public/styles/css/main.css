@@ -19,7 +19,7 @@
 }
 
 #zoneMessages {
-  height: 600px;
+  height: 82vh;
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 10px;
@@ -39,13 +39,21 @@
 form button {
   margin-top: 5px;
 }
-form .btn.btn-primary {
+
+.btn.btn-primary {
   background-color: #7e57c2 !important;
   border-color: #7e57c2 !important;
+  margin: 10px 0px;
 }
 
-#user .media {
-  margin-bottom: 18px;
+#user {
+  margin-top: 16px;
+}
+#user svg.logo-user {
+  height: 50px;
+  width: 50px;
+  background: white;
+  border-radius: 100%;
 }
 
 #login p.text-danger.text-left.text-justify {

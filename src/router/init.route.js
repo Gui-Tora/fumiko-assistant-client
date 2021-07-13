@@ -15,11 +15,11 @@ router.get('/signup',(req, res)=>{
 
 router.get('/signin',(req, res)=>{
     //iniciar sesion o SignIn
-    res.render('login.ejs',{ title:'Create your Fumiko acount',})
+    res.render('login.ejs',{ title:'Log in in Fumiko Acount',})
 })
 
 router.get('/acount', middlewar.isAutenticated ,(req, res)=>{
-    res.render('fumiko.ejs',{ title:'Create your Fumiko acount',})
+    res.render('fumiko.ejs',{ title:'Fumiko',})
 })
 
 router.get('/logout', (req, res, next) => {

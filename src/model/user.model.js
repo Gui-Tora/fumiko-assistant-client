@@ -3,6 +3,7 @@ import mongoose from 'mongoose'
 import bcrypt from 'bcrypt-nodejs'
 
 const userSchema = new Schema({
+    path:String,
     name:String,
     email:String,
     password:String

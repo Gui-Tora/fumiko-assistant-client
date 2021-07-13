@@ -1,6 +1,6 @@
-const date ={
+const Day ={
     start:()=>{
-        day=date.get()
+        day=Day.get()
     },
     get:()=>{
         return [

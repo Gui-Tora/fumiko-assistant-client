@@ -1,13 +1,15 @@
 import passport from 'passport'
 const localStrategy = require('passport-local').Strategy
 import User from '../model/user.model'
+import superagent from 'superagent';
+import textToPath from "../libs/textToPath";
 
-passport.serializeUser((user,done)=>{
-    done(null,user.id)
+passport.serializeUser((user, done) => {
+    done(null, user.id)
 })
-passport.deserializeUser( async (id,done)=>{
+passport.deserializeUser(async (id, done) => {
     const user = await User.findById(id)
-    done(null,user)
+    done(null, user)
 })
 
 passport.use('local-signup', new localStrategy({
@@ -18,9 +20,14 @@ passport.use('local-signup', new localStrategy({
     const user = await User.findOne({ email })
     if (user) return done(null, false, req.flash('signupMessage', 'The mail is alredy token'))
     const newUser = new User()
+    newUser.name = req.body.name
     newUser.email = email
+    try {
+        newUser.path = textToPath(req.body.name.substr(0,1))
+    } catch (error) {
+        console.log(error);
+    }
     newUser.password = newUser.encryPassword(password)
-    console.log(newUser)
     await newUser.save()
     done(null, newUser)
 }))
@@ -30,12 +37,23 @@ passport.use('local-signin', new localStrategy({
     passwordField: 'password',
     passReqToCallback: true
 }, async (req, email, password, done) => {
-    const user = await User.findOne({ email:email });
+    const user = await User.findOne({ email: email });
+    const url = 'http://localhost:300/api/auth/signin'
     if (!user) {
         return done(null, false, req.flash('signinMessage', 'No User Found'));
     }
     if (!user.comparePassword(password)) {
         return done(null, false, req.flash('signinMessage', 'Incorrect Password'));
     }
-    return done(null, user);
+    superagent
+        .post(url)
+        .send({
+            "email": "fumiko@gmail.com",
+            "password": "Fumiko2021@B"
+        })
+        .end((err, res) => {
+            if (err) console.error(err)
+            console.log(`token linea 52 ${res.body.token}`)
+            return done(null, user,req.flash('token', res.body.token));
+        })
 }))
