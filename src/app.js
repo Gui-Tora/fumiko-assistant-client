@@ -38,6 +38,7 @@ app.use((req,res,next)=>{
     app.locals.signinMessage = req.flash('signinMessage');
     app.locals.user = req.user;
     app.locals.token = req.flash('token')
+    
     next()
 })
 

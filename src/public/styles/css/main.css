@@ -56,9 +56,6 @@ form button {
   border-radius: 100%;
 }
 
-#login p.text-danger.text-left.text-justify {
-  display: none;
-}
 #login h2.title {
   font-size: 40px;
   font-weight: 300;
