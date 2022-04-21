@@ -7,6 +7,7 @@ import session  from'express-session'
 import flash  from'connect-flash'
 import passport from "passport";
 import morgan from "morgan";
+import {  } from "./libs/InitServer";
 
 // intializations
 const app = express();

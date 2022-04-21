@@ -32,7 +32,7 @@ const layout = {
         console.log('hola, aqui las noticias')
         for (let i = 0; i < cantNews; i++) {
             const element = data[i];
-            console.log(element);
+            console.log(data);
             document.getElementById('news').insertAdjacentHTML('beforeend', layout.ModelLayout(element));
 
         }
@@ -57,7 +57,7 @@ const layout = {
             <div class="card mt-2" id="temperature">
                 <div class="card-body text-center">
                     <h6 class="card-subtitle mb-2 text-muted" id="status">Actual</h6>
-                    <h4 class="card-title display-3"><span id="temNumber">${data.tem}</span><small id="temScal">°${data.scale}</small> </h4>
+                    <h4 class="card-title display-3"><span id="temNumber">${data.tem}</span><small id="temScal">${data.scale}</small> </h4>
                     <p class="card-text" id="where">
                         <span id="Day">${day} ·</span>
                         <span id="where">${data.when}</span>

@@ -6,7 +6,11 @@ const userSchema = new Schema({
     path:String,
     name:String,
     email:String,
-    password:String
+    password:String,
+    configuration:{
+        Theme:String,
+        language:String
+    }
 })
 
 userSchema.method('encryPassword',(password)=>{
