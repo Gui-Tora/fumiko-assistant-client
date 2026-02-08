@@ -23,7 +23,7 @@ passport.use('local-signup', new localStrategy({
     newUser.name = req.body.name
     newUser.email = email
     try {
-        newUser.path = textToPath(req.body.name.substr(0,1))
+        newUser.path = textToPath(req.body.name.substr(0, 1))
     } catch (error) {
         console.log(error);
     }
@@ -38,7 +38,7 @@ passport.use('local-signin', new localStrategy({
     passReqToCallback: true
 }, async (req, email, password, done) => {
     const user = await User.findOne({ email: email });
-    const url = 'http://localhost:300/api/auth/signin'
+    const url = process.env.API_URL || 'http://localhost:300/api/auth/signin'
     if (!user) {
         return done(null, false, req.flash('signinMessage', 'No User Found'));
     }
@@ -48,12 +48,12 @@ passport.use('local-signin', new localStrategy({
     superagent
         .post(url)
         .send({
-            "email": "fumiko@gmail.com",
-            "password": "Fumiko2021@B"
+            "email": process.env.API_EMAIL,
+            "password": process.env.API_PASSWORD
         })
         .end((err, res) => {
             if (err) console.error(err)
             console.log(`token linea 52 ${res.body.token}`)
-            return done(null, user,req.flash('token', res.body.token));
+            return done(null, user, req.flash('token', res.body.token));
         })
 }))
